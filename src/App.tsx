@@ -308,10 +308,10 @@ export const App: React.FC = () => {
   const Deck3DRoute: React.FC = () => {
     const { deckId } = useParams<{ deckId?: string }>();
     const [searchParams] = useSearchParams();
-    const sharedDeckQuery = searchParams.get('deck');
+    const sharedDeckQuery = searchParams.get('d') || searchParams.get('deck');
 
     const targetDeck = useMemo(() => {
-      // 1. Si viene un payload de mazo compartido en el query parameter (?deck=...)
+      // 1. Si viene un payload de mazo compartido en el query parameter (?d=... o ?deck=...)
       if (sharedDeckQuery) {
         const decoded = decodeSharedDeck(sharedDeckQuery);
         if (decoded) return decoded;
